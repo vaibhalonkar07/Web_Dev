@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .form-box {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Student Registration</h2>
+
+    <form id="form">
+        Name: <input type="text" id="name"><span id="e1" class="error"></span>
+        Email: <input type="text" id="email"><span id="e2" class="error"></span>
+        Password: <input type="password" id="pass"><span id="e3" class="error"></span>
+        Confirm Password: <input type="password" id="cpass"><span id="e4" class="error"></span>
+        Phone: <input type="text" id="phone"><span id="e5" class="error"></span>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="successMsg" class="success"></p>
+</div>
+
+<script>
+document.getElementById("form").onsubmit = function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+    let phone = document.getElementById("phone").value;
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    let phonePattern = /^[6-9]\d{9}$/;
+
+    // Clear old errors
+    document.getElementById("e1").innerHTML = "";
+    document.getElementById("e2").innerHTML = "";
+    document.getElementById("e3").innerHTML = "";
+    document.getElementById("e4").innerHTML = "";
+    document.getElementById("e5").innerHTML = "";
+    document.getElementById("successMsg").innerHTML = "";
+
+    let valid = true;
+
+    if (name == "") {
+        document.getElementById("e1").innerHTML = "Enter name";
+        valid = false;
+    }
+
+    if (!emailPattern.test(email)) {
+        document.getElementById("e2").innerHTML = "Invalid email";
+        valid = false;
+    }
+
+    if (pass.length < 6) {
+        document.getElementById("e3").innerHTML = "Min 6 characters";
+        valid = false;
+    }
+
+    if (pass !== cpass) {
+        document.getElementById("e4").innerHTML = "Passwords not match";
+        valid = false;
+    }
+
+    if (!phonePattern.test(phone)) {
+        document.getElementById("e5").innerHTML = "Invalid phone";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("successMsg").innerHTML = "Registration Successful!";
+        document.getElementById("form").reset();
+    }
+};
+</script>
+
+</body>
+</html>

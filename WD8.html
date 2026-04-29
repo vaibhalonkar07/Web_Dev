@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I2IT College</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        
+        /* Navbar */
+        .navbar { background: #1e3c72; padding: 15px 0; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; padding: 0 20px; }
+        .navbar-brand { color: white; text-decoration: none; font-size: 24px; font-weight: bold; }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 40px; margin-bottom: 10px; }
+        .btn { display: inline-block; background: white; color: #1e3c72; padding: 10px 25px; text-decoration: none; border-radius: 5px; margin-top: 20px; }
+        
+        /* Section */
+        .section { padding: 50px 20px; max-width: 1100px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 30px; color: #1e3c72; }
+        
+        /* Cards */
+        .row { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .col { flex: 1; min-width: 250px; max-width: 300px; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; text-align: center; }
+        
+        /* Form */
+        .form { max-width: 500px; margin: auto; }
+        .form input, .form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .form button { width: 100%; padding: 10px; background: #1e3c72; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        
+        /* Footer */
+        .footer { background: #1a1a2e; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar .container { flex-direction: column; gap: 10px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">I2IT College</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Institute of Information Technology</h1>
+        <p>Empowering Future Tech Leaders</p>
+        <a href="#" class="btn">View Courses</a>
+    </section>
+
+    <!-- Courses -->
+    <section class="section">
+        <h2 class="section-title">Our Courses</h2>
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <h3>B.Tech CS</h3>
+                    <p>4 Years | AI & ML</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <h3>B.Tech IT</h3>
+                    <p>4 Years | Cloud Computing</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <h3>BCA</h3>
+                    <p>3 Years | Software Dev</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" style="background: #f4f4f4;">
+        <h2 class="section-title">Contact Us</h2>
+        <form class="form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="3" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 I2IT College. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

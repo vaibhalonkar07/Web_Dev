@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic DOM Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #content {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dynamic Content with JavaScript</h1>
+
+  <button onclick="showMessage()">Show Message</button>
+  <button onclick="changeColor()">Change Background</button>
+  <button onclick="addItem()">Add List Item</button>
+
+  <div id="content">Click a button to see changes!</div>
+
+  <ul id="list"></ul>
+
+  <script>
+    function showMessage() {
+      const content = document.getElementById("content");
+      content.textContent = "Hello! This content was updated using the DOM.";
+    }
+
+    function changeColor() {
+      const colors = ["#f4a261", "#2a9d8f", "#e76f51", "#264653"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.backgroundColor = randomColor;
+    }
+
+    function addItem() {
+      const list = document.getElementById("list");
+      const newItem = document.createElement("li");
+      newItem.textContent = "Item " + (list.children.length + 1);
+      list.appendChild(newItem);
+    }
+
+    // Example of dynamic content updating every second
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById("content").innerHTML =
+        "Current Time: " + now.toLocaleTimeString();
+    }, 1000);
+  </script>
+
+</body>
+</html>

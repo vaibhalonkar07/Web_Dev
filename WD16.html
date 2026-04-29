@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Calculator</title>
+</head>
+<body>
+
+<h2>Area Calculator</h2>
+
+<script>
+function areaRectangle(l, b) {
+    return l * b;
+}
+
+function areaTriangle(b, h) {
+    return 0.5 * b * h;
+}
+
+function areaCircle(r) {
+    return 3.14 * r * r;
+}
+
+// Take choice
+let choice = prompt("Enter shape (rectangle / triangle / circle)");
+
+switch(choice) {
+
+    case "rectangle":
+        let l = prompt("Enter length:");
+        let b = prompt("Enter breadth:");
+        alert("Area of Rectangle = " + areaRectangle(l, b));
+        break;
+
+    case "triangle":
+        let base = prompt("Enter base:");
+        let height = prompt("Enter height:");
+        alert("Area of Triangle = " + areaTriangle(base, height));
+        break;
+
+    case "circle":
+        let r = prompt("Enter radius:");
+        alert("Area of Circle = " + areaCircle(r));
+        break;
+
+    default:
+        alert("Invalid Choice");
+}
+</script>
+
+</body>
+</html>

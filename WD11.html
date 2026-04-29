@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<script>
+function calculator(num1, num2, operator) {
+    let result;
+
+    switch(operator) {
+        case '+':
+            result = add(num1, num2);
+            break;
+
+        case '-':
+            result = subtract(num1, num2);
+            break;
+
+        case '*':
+            result = multiply(num1, num2);
+            break;
+
+        case '/':
+            if (num2 === 0) {
+                return "Cannot divide by zero";
+            }
+            result = divide(num1, num2);
+            break;
+
+        default:
+            return "Invalid operator";
+    }
+
+    return result;
+}
+
+// Functions for operations
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    return a / b;
+}
+
+// Example usage
+let num1 = prompt("Enter first number:");
+let num2 = prompt("Enter second number:");
+let operator = prompt("Enter operator (+, -, *, /):");  
+num1 = parseFloat(num1);
+num2 = parseFloat(num2);   
+
+let output = calculator(num1, num2, operator);
+
+document.write("Result: " + output);
+</script>
+
+</body>
+</html>

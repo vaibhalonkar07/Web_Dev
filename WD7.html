@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Dashboard</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="WD7.css">
+    
+    <!-- Internal CSS for Table Styling -->
+    <style>
+        /* Internal CSS - Table Styling */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .results-table thead {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .results-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .results-table td {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            font-size: 15px;
+        }
+
+        .results-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .results-table tbody tr:hover {
+            background: #e8f4f8;
+        }
+
+        /* Grade styling */
+        .grade-A {
+            background: #d4edda !important;
+            color: #155724;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .grade-B {
+            background: #cce5ff !important;
+            color: #004085;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .grade-C {
+            background: #fff3cd !important;
+            color: #856404;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .grade-D {
+            background: #f8d7da !important;
+            color: #721c24;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        /* Status column */
+        .status-pass {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .status-fail {
+            color: #dc3545;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>📊 Student Result Dashboard</h1>
+            <p class="subtitle">Academic Performance Report - Semester 1, 2025-26</p>
+        </header>
+
+        <!-- Student Info Section -->
+        <section class="student-info">
+            <h2>👨‍🎓 Student Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Student Name</div>
+                    <div class="value">Rahul Sharma</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Roll Number</div>
+                    <div class="value">I2IT2025001</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Class</div>
+                    <div class="value">B.Tech IT - Year 3</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Exam Type</div>
+                    <div class="value">Mid Semester</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <h2>📝 Subject Marks</h2>
+            
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card total">
+                    <h3>Total Marks</h3>
+                    <div class="value">580</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Out Of</h3>
+                    <div class="value">600</div>
+                </div>
+                <div class="summary-card total">
+                    <h3>Percentage</h3>
+                    <div class="value">96.67%</div>
+                </div>
+                <div class="summary-card grade">
+                    <h3>Grade</h3>
+                    <div class="value">A+</div>
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Subject Code</th>
+                        <th>Subject Name</th>
+                        <th>Marks Obtained</th>
+                        <th>Max Marks</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IT301</td>
+                        <td>Data Structures & Algorithms</td>
+                        <td>95</td>
+                        <td>100</td>
+                        <td><span class="grade-A">A+</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT302</td>
+                        <td>Database Management Systems</td>
+                        <td>92</td>
+                        <td>100</td>
+                        <td><span class="grade-A">A+</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <!-- Inline CSS for highlighting top scorer -->
+                    <tr style="background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%); box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);">
+                        <td style="font-weight: bold;">IT303</td>
+                        <td style="font-weight: bold;">Operating Systems</td>
+                        <td style="font-weight: bold;">98</td>
+                        <td style="font-weight: bold;">100</td>
+                        <td><span class="grade-A" style="background: #ffd700 !important; color: #000;">A+ ★</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT304</td>
+                        <td>Computer Networks</td>
+                        <td>88</td>
+                        <td>100</td>
+                        <td><span class="grade-A">A</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT305</td>
+                        <td>Software Engineering</td>
+                        <td>90</td>
+                        <td>100</td>
+                        <td><span class="grade-A">A+</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT306</td>
+                        <td>Web Technologies</td>
+                        <td>85</td>
+                        <td>100</td>
+                        <td><span class="grade-A">A</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT307</td>
+                        <td>Mathematics</td>
+                        <td>82</td>
+                        <td>100</td>
+                        <td><span class="grade-B">B+</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                    <tr>
+                        <td>IT308</td>
+                        <td>Communication Skills</td>
+                        <td>50</td>
+                        <td>100</td>
+                        <td><span class="grade-C">C</span></td>
+                        <td><span class="status-pass">✓ Pass</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Generated on: April 28, 2026 | I2IT College Examination Department</p>
+        </footer>
+    </div>
+</body>
+</html>
